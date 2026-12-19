@@ -1,3 +1,43 @@
 node_modules/
 .env
 *.log
+
+# --- Endurecimiento de seguridad (18 dic 2026): nunca versionar secretos ---
+# Archivos de entorno (se conservan las plantillas *.example)
+.env
+.env.*
+*.env
+!.env*.example
+!*.env.example
+# Variables y estado de Terraform (se conservan *.auto.tfvars sin secretos y los ejemplos)
+*.tfvars
+*.tfvars.json
+!*.auto.tfvars
+!*.tfvars.example
+!*.example.tfvars
+*.tfstate
+*.tfstate.*
+# Configuración local de MCP/agentes y carpetas de secretos
+.mcp.json
+.mcp.json.*
+.mcp.local.json
+.secrets
+.secrets/
+# Llaves y certificados privados
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.p8
+*.ppk
+id_rsa*
+id_ed25519*
+id_ecdsa*
+# Respaldos y volcados
+*.bak
+*.bak-*
+*.backup
+*.dump
+*.sql.gz
